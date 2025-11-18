@@ -1,0 +1,324 @@
+<!-- Hero Section -->
+<section class="py-20 bg-gradient-to-br from-primary to-dark text-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">Case Results</h1>
+      <p class="text-xl text-gray-200">Proven Track Record of Success for Our Clients</p>
+    </div>
+  </div>
+</section>
+
+<!-- Disclaimer -->
+<section class="py-8 bg-yellow-50 border-b border-yellow-200">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-sm text-gray-700">
+        <strong>Disclaimer:</strong> Past results do not guarantee future outcomes. Each case is
+        unique and results depend on specific facts and circumstances.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Overview -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+      <div class="text-center">
+        <div class="text-5xl font-bold text-primary mb-2">500+</div>
+        <div class="text-gray-600">Cases Handled</div>
+      </div>
+      <div class="text-center">
+        <div class="text-5xl font-bold text-primary mb-2">98%</div>
+        <div class="text-gray-600">Success Rate</div>
+      </div>
+      <div class="text-center">
+        <div class="text-5xl font-bold text-primary mb-2">$50M+</div>
+        <div class="text-gray-600">Recovered for Clients</div>
+      </div>
+      <div class="text-center">
+        <div class="text-5xl font-bold text-primary mb-2">15+</div>
+        <div class="text-gray-600">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filter Tabs -->
+<section class="py-8 bg-gray-50 sticky top-20 z-40 border-b border-gray-200">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-wrap justify-center gap-4">
+      @for (category of categories; track category) {
+      <button
+        (click)="filterByCategory(category)"
+        [class.bg-primary]="selectedCategory === category"
+        [class.text-white]="selectedCategory === category"
+        [class.bg-white]="selectedCategory !== category"
+        [class.text-gray-700]="selectedCategory !== category"
+        class="px-6 py-3 rounded-lg font-semibold transition-all hover:shadow-lg"
+      >
+        {{ category }}
+      </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Cases Grid -->
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (case of filteredCases; track case.id) {
+      <div
+        [class.ring-4]="case.highlight"
+        [class.ring-secondary]="case.highlight"
+        class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <!-- Highlight Badge -->
+        @if (case.highlight) {
+        <div class="bg-secondary text-white text-center py-2 text-sm font-bold">
+          ⭐ FEATURED CASE
+        </div>
+        }
+        <!-- Case Header -->
+        <div class="p-6 border-b border-gray-200">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-5xl">{{ case.icon }}</div>
+            <span class="bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold">{{
+              case.category
+            }}</span>
+          </div>
+          <h3 class="text-xl font-bold text-dark mb-2">{{ case.title }}</h3>
+        </div>
+
+        <!-- Case Body -->
+        <div class="p-6">
+          <div class="mb-4">
+            <div class="text-sm text-gray-500 mb-1">Result:</div>
+            <div class="text-2xl font-bold text-secondary">{{ case.result }}</div>
+          </div>
+          <p class="text-gray-600 leading-relaxed">{{ case.description }}</p>
+        </div>
+      </div>
+      }
+    </div>
+
+    <!-- No Results Message -->
+    @if (filteredCases.length === 0) {
+    <div class="text-center py-20">
+      <div class="text-6xl mb-4">🔍</div>
+      <h3 class="text-2xl font-bold text-gray-700 mb-2">No Cases Found</h3>
+      <p class="text-gray-600">Try selecting a different category</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Why Our Results Matter -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-dark mb-12">Why Our Results Matter</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="flex items-center space-x-4">
+          <div
+            class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl"
+          >
+            💼
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-dark">Experienced Trial Lawyers</h3>
+            <p class="text-gray-600">
+              Our attorneys have extensive courtroom experience and aren't afraid to take cases to
+              trial when necessary.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div
+            class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl"
+          >
+            📊
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-dark">Strategic Approach</h3>
+            <p class="text-gray-600">
+              We develop comprehensive legal strategies tailored to each client's unique situation
+              and goals.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-4">
+          <div
+            class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl"
+          >
+            🤝
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-dark">Client-Focused Service</h3>
+            <p class="text-gray-600">
+              Your success is our priority. We keep you informed and involved throughout the entire
+              legal process.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-4">
+          <div
+            class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl"
+          >
+            ⚖️
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-dark">Aggressive Representation</h3>
+            <p class="text-gray-600">
+              We fight tirelessly for our clients' rights and work to achieve the best possible
+              outcome in every case.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Client Success Stories -->
+<section class="py-20 bg-gradient-to-br from-gray-50 to-gray-100">
+  <div class="container mx-auto px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-dark mb-4">Success by the Numbers</h2>
+      <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+        Our commitment to excellence translates into real results for our clients
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Criminal Defense Stats -->
+        <div class="bg-white rounded-lg shadow-lg p-8 text-center">
+          <div class="text-5xl mb-4">⚖️</div>
+          <h3 class="text-2xl font-bold text-dark mb-4">Criminal Defense</h3>
+          <div class="space-y-3">
+            <div>
+              <div class="text-3xl font-bold text-primary">95%</div>
+              <div class="text-gray-600 text-sm">Charges Reduced/Dismissed</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-primary">200+</div>
+              <div class="text-gray-600 text-sm">Cases Won</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Family Law Stats -->
+        <div class="bg-white rounded-lg shadow-lg p-8 text-center">
+          <div class="text-5xl mb-4">👨‍👩‍👧</div>
+          <h3 class="text-2xl font-bold text-dark mb-4">Family Law</h3>
+          <div class="space-y-3">
+            <div>
+              <div class="text-3xl font-bold text-primary">90%</div>
+              <div class="text-gray-600 text-sm">Favorable Outcomes</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-primary">150+</div>
+              <div class="text-gray-600 text-sm">Families Helped</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Injury Stats -->
+        <div class="bg-white rounded-lg shadow-lg p-8 text-center">
+          <div class="text-5xl mb-4">🏥</div>
+          <h3 class="text-2xl font-bold text-dark mb-4">Personal Injury</h3>
+          <div class="space-y-3">
+            <div>
+              <div class="text-3xl font-bold text-primary">$50M+</div>
+              <div class="text-gray-600 text-sm">Total Recovered</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-primary">100%</div>
+              <div class="text-gray-600 text-sm">Contingency Basis</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Notable Victories Timeline -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-dark mb-12">Notable Victories Timeline</h2>
+      <div class="space-y-8">
+        <!-- 2024 -->
+        <div class="border-l-4 border-primary pl-8 relative">
+          <div class="absolute -left-3 top-0 w-6 h-6 bg-primary rounded-full"></div>
+          <div class="text-sm text-gray-500 mb-2">2024</div>
+          <h3 class="text-xl font-bold text-dark mb-2">Record-Breaking Settlement</h3>
+          <p class="text-gray-600">
+            Secured $2.5M settlement in complex multi-vehicle accident case - one of the highest
+            personal injury settlements in the region this year.
+          </p>
+        </div>
+
+        <!-- 2023 -->
+        <div class="border-l-4 border-primary pl-8 relative">
+          <div class="absolute -left-3 top-0 w-6 h-6 bg-primary rounded-full"></div>
+          <div class="text-sm text-gray-500 mb-2">2023</div>
+          <h3 class="text-xl font-bold text-dark mb-2">Medical Malpractice Victory</h3>
+          <p class="text-gray-600">
+            Won $1.8M jury verdict in medical malpractice trial involving surgical negligence.
+          </p>
+        </div>
+
+        <!-- 2022 -->
+        <div class="border-l-4 border-primary pl-8 relative">
+          <div class="absolute -left-3 top-0 w-6 h-6 bg-primary rounded-full"></div>
+          <div class="text-sm text-gray-500 mb-2">2022</div>
+          <h3 class="text-xl font-bold text-dark mb-2">Federal Case Dismissal</h3>
+          <p class="text-gray-600">
+            Successfully defended client against federal charges, resulting in complete case
+            dismissal due to constitutional violations.
+          </p>
+        </div>
+
+        <!-- 2021 -->
+        <div class="border-l-4 border-primary pl-8 relative">
+          <div class="absolute -left-3 top-0 w-6 h-6 bg-primary rounded-full"></div>
+          <div class="text-sm text-gray-500 mb-2">2021</div>
+          <h3 class="text-xl font-bold text-dark mb-2">Landmark Custody Decision</h3>
+          <p class="text-gray-600">
+            Established precedent in interstate custody case that has been cited in multiple
+            subsequent rulings.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-primary to-blue-900 text-white">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-4xl font-bold mb-4">Let Us Fight For You</h2>
+    <p class="text-xl mb-8 text-gray-200 max-w-2xl mx-auto">
+      Our proven track record speaks for itself. Contact us today to discuss how we can help with
+      your case.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a
+        href="/contact"
+        class="bg-secondary hover:bg-red-700 text-white px-10 py-4 rounded-lg text-lg font-semibold transition-all transform hover:scale-105"
+      >
+        Schedule Free Consultation</a
+      >
+      <a
+        href="tel:+20144654953"
+        class="border-2 border-white hover:bg-white hover:text-primary px-10 py-4 rounded-lg text-lg font-semibold transition-all transform hover:scale-105"
+      >
+        Call: +20144654953</a
+      >
+    </div>
+  </div>
+</section>

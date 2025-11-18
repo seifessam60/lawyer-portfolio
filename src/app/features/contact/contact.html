@@ -1,0 +1,489 @@
+<!-- Hero Section -->
+<section class="py-20 bg-gradient-to-br from-primary to-dark text-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">Contact Us</h1>
+      <p class="text-xl text-gray-200 mb-4">Schedule Your Free Consultation Today</p>
+      <p class="text-lg text-gray-300">
+        Available 24/7 for emergencies | Response within 24 hours guaranteed
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Options -->
+<section class="py-12 bg-white border-b border-gray-200">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <a
+        href="tel:+201144654953"
+        class="flex items-center justify-center space-x-4 bg-gradient-to-r from-primary to-blue-900 text-white p-6 rounded-lg hover:shadow-xl transition-all transform hover:scale-105"
+      >
+        <div class="text-4xl">📞</div>
+        <div>
+          <div class="font-bold text-lg">Call Us Now</div>
+          <div class="text-2xl">+201144654953</div>
+        </div>
+      </a>
+      <a
+        href="mailto:contact@lawfirm.com"
+        class="flex items-center justify-center space-x-4 bg-gradient-to-r from-secondary to-red-700 text-white p-6 rounded-lg hover:shadow-xl transition-all transform hover:scale-105"
+      >
+        <div class="text-4xl">✉️</div>
+        <div>
+          <div class="font-bold text-lg">Email Us</div>
+          <div class="text-lg">contact@lawfirm.com</div>
+        </div>
+      </a>
+      <div
+        class="flex items-center justify-center space-x-4 bg-gradient-to-r from-green-600 to-green-700 text-white p-6 rounded-lg"
+      >
+        <div class="text-4xl">⏰</div>
+        <div>
+          <div class="font-bold text-lg">Quick Response</div>
+          <div class="text-lg">24 Hour Turnaround</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Contact Section -->
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Contact Form -->
+        <div class="bg-white rounded-lg shadow-xl p-8">
+          <h2 class="text-3xl font-bold mb-2 text-dark">Send Us a Message</h2>
+          <p class="text-gray-600 mb-6">
+            Fill out the form below and we'll get back to you within 24 hours
+          </p>
+          <!-- Success Message -->
+          @if (submitSuccess) {
+          <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded">
+            <div class="flex items-center">
+              <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+              <div>
+                <p class="font-bold">Message sent successfully!</p>
+                <p class="text-sm">We'll contact you within 24 hours.</p>
+              </div>
+            </div>
+          </div>
+          }
+
+          <!-- Error Message -->
+          @if (submitError) {
+          <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded">
+            <div class="flex items-center">
+              <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+              <p>{{ errorMessage }}</p>
+            </div>
+          </div>
+          }
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            <!-- Name -->
+            <div class="mb-4">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Full Name <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                formControlName="name"
+                placeholder="Your Name"
+                class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+                [class.border-red-500]="hasError('name')"
+                [class.border-gray-300]="!hasError('name')"
+              />
+              @if (hasError('name')) {
+              <div class="text-red-500 text-sm mt-1">
+                {{ getErrorMessage('name') }}
+              </div>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="mb-4">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Email Address <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="email"
+                formControlName="email"
+                placeholder="john@example.com"
+                class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+                [class.border-red-500]="hasError('email')"
+                [class.border-gray-300]="!hasError('email')"
+              />
+              @if (hasError('email')) {
+              <div class="text-red-500 text-sm mt-1">
+                {{ getErrorMessage('email') }}
+              </div>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-4">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Phone Number <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="tel"
+                formControlName="phone"
+                placeholder="(555) 123-4567"
+                class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+                [class.border-red-500]="hasError('phone')"
+                [class.border-gray-300]="!hasError('phone')"
+              />
+              @if (hasError('phone')) {
+              <div class="text-red-500 text-sm mt-1">
+                {{ getErrorMessage('phone') }}
+              </div>
+              }
+            </div>
+
+            <!-- Case Type -->
+            <div class="mb-4">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Case Type <span class="text-red-500">*</span>
+              </label>
+              <select
+                formControlName="caseType"
+                class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+                [class.border-red-500]="hasError('caseType')"
+                [class.border-gray-300]="!hasError('caseType')"
+              >
+                <option value="">Select a case type</option>
+                <option value="criminal">Criminal Defense</option>
+                <option value="family">Family Law</option>
+                <option value="personal-injury">Personal Injury</option>
+                <option value="business">Business Law</option>
+                <option value="real-estate">Real Estate</option>
+                <option value="immigration">Immigration</option>
+                <option value="other">Other</option>
+              </select>
+              @if (hasError('caseType')) {
+              <div class="text-red-500 text-sm mt-1">
+                {{ getErrorMessage('caseType') }}
+              </div>
+              }
+            </div>
+
+            <!-- Urgency -->
+            <div class="mb-4">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Urgency Level <span class="text-red-500">*</span>
+              </label>
+              <div class="grid grid-cols-3 gap-3">
+                <label class="relative">
+                  <input type="radio" formControlName="urgency" value="low" class="sr-only peer" />
+                  <div
+                    class="px-4 py-3 border-2 rounded-lg text-center cursor-pointer transition-all peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white hover:border-primary"
+                  >
+                    Low
+                  </div>
+                </label>
+
+                <label class="relative">
+                  <input
+                    type="radio"
+                    formControlName="urgency"
+                    value="normal"
+                    class="sr-only peer"
+                  />
+                  <div
+                    class="px-4 py-3 border-2 rounded-lg text-center cursor-pointer transition-all peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white hover:border-primary"
+                  >
+                    Normal
+                  </div>
+                </label>
+
+                <label class="relative">
+                  <input
+                    type="radio"
+                    formControlName="urgency"
+                    value="urgent"
+                    class="sr-only peer"
+                  />
+                  <div
+                    class="px-4 py-3 border-2 rounded-lg text-center cursor-pointer transition-all peer-checked:border-secondary peer-checked:bg-secondary peer-checked:text-white hover:border-secondary"
+                  >
+                    Urgent
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="mb-6">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Message <span class="text-red-500">*</span>
+              </label>
+              <textarea
+                formControlName="message"
+                rows="5"
+                placeholder="Please describe your legal matter in detail..."
+                class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none"
+                [class.border-red-500]="hasError('message')"
+                [class.border-gray-300]="!hasError('message')"
+              ></textarea>
+              <div class="flex justify-between items-center mt-1">
+                @if (hasError('message')) {
+                <div class="text-red-500 text-sm">
+                  {{ getErrorMessage('message') }}
+                </div>
+                }
+                <div class="text-gray-400 text-sm ml-auto">
+                  {{ contactForm.get('message')?.value?.length || 0 }} / 1000
+                </div>
+              </div>
+            </div>
+
+            <!-- Consent Checkbox -->
+            <div class="mb-6">
+              <label class="flex items-start cursor-pointer">
+                <input
+                  type="checkbox"
+                  formControlName="consent"
+                  class="mt-1 mr-3 w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary"
+                />
+                <span class="text-sm text-gray-600">
+                  I consent to be contacted by the law firm regarding my inquiry. I understand that
+                  communication may be via phone, email, or text message.
+                  <span class="text-red-500">*</span>
+                </span>
+              </label>
+              @if (hasError('consent')) {
+              <div class="text-red-500 text-sm mt-1 ml-8">You must provide consent to continue</div>
+              }
+            </div>
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              [disabled]="isSubmitting"
+              class="w-full bg-secondary hover:bg-red-700 text-white py-4 rounded-lg font-semibold text-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+            >
+              @if (isSubmitting) {
+              <svg
+                class="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                ></circle>
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                ></path>
+              </svg>
+              } @if (!isSubmitting) {
+              <span>Send Message</span>
+              } @if (isSubmitting) {
+              <span>Sending...</span>
+              }
+            </button>
+            <p class="text-center text-sm text-gray-500 mt-4">
+              Your information is kept confidential and secure
+            </p>
+          </form>
+        </div>
+        <!-- Contact Information -->
+        <div class="space-y-6">
+          <!-- Office Info Card -->
+          <div
+            class="bg-gradient-to-br from-primary to-blue-900 text-white rounded-lg shadow-xl p-8"
+          >
+            <h3 class="text-2xl font-bold mb-6">Get In Touch</h3>
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div class="text-3xl mr-4">📍</div>
+                <div>
+                  <h4 class="font-bold mb-1 text-lg">Office Address</h4>
+                  <p class="text-gray-200">
+                    123 Legal Street<br />Suite 400<br />New York, NY 10001
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="text-3xl mr-4">📞</div>
+                <div>
+                  <h4 class="font-bold mb-1 text-lg">Phone</h4>
+                  <a
+                    href="tel:+15551234567"
+                    class="text-gray-200 hover:text-white transition-colors"
+                  >
+                    (555) 123-4567
+                  </a>
+                  <p class="text-sm text-gray-300 mt-1">24/7 Emergency Line</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="text-3xl mr-4">✉️</div>
+                <div>
+                  <h4 class="font-bold mb-1 text-lg">Email</h4>
+                  <a
+                    href="mailto:contact@lawfirm.com"
+                    class="text-gray-200 hover:text-white transition-colors"
+                  >
+                    contact@lawfirm.com
+                  </a>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="text-3xl mr-4">💬</div>
+                <div>
+                  <h4 class="font-bold mb-1 text-lg">Live Chat</h4>
+                  <p class="text-gray-200">Available Mon-Fri<br />9:00 AM - 6:00 PM EST</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Office Hours -->
+          <div class="bg-white rounded-lg shadow-xl p-8">
+            <h3 class="text-2xl font-bold mb-6 text-dark flex items-center">
+              <span class="text-3xl mr-3">🕒</span>
+              Office Hours
+            </h3>
+            <div class="space-y-4">
+              <div
+                *ngFor="let schedule of officeHours"
+                class="flex justify-between items-center pb-4 border-b border-gray-200 last:border-0"
+              >
+                <span class="font-semibold text-gray-700">{{ schedule.day }}</span>
+                <span class="text-gray-600">{{ schedule.hours }}</span>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+              <p class="text-sm text-gray-700">
+                <strong>Emergency?</strong> Call our 24/7 emergency hotline for immediate assistance
+              </p>
+            </div>
+          </div>
+
+          <!-- Map Placeholder -->
+          <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+            <div class="bg-gray-300 h-64 flex items-center justify-center">
+              <div class="text-center text-gray-500">
+                <div class="text-5xl mb-2">🗺️</div>
+                <p class="font-semibold">Google Maps Integration</p>
+                <p class="text-sm">123 Legal Street, New York, NY</p>
+              </div>
+            </div>
+            <div class="p-4 bg-gray-50">
+              <a
+                href="https://maps.google.com"
+                target="_blank"
+                class="text-primary hover:text-blue-900 font-semibold flex items-center justify-center"
+              >
+                Get Directions
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <!-- Social Media -->
+          <div class="bg-white rounded-lg shadow-xl p-8">
+            <h3 class="text-2xl font-bold mb-6 text-dark">Follow Us</h3>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors text-2xl"
+              >
+                📘
+              </a>
+              <a
+                href="#"
+                class="w-12 h-12 bg-blue-400 text-white rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors text-2xl"
+              >
+                🐦
+              </a>
+              <a
+                href="#"
+                class="w-12 h-12 bg-blue-700 text-white rounded-full flex items-center justify-center hover:bg-blue-800 transition-colors text-2xl"
+              >
+                💼
+              </a>
+              <a
+                href="#"
+                class="w-12 h-12 bg-pink-600 text-white rounded-full flex items-center justify-center hover:bg-pink-700 transition-colors text-2xl"
+              >
+                📷
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-dark mb-12">Frequently Asked Questions</h2>
+
+      <div class="space-y-6">
+        <div class="bg-gray-50 rounded-lg p-6">
+          <h3 class="text-xl font-bold text-dark mb-3">Do you offer free consultations?</h3>
+          <p class="text-gray-600">
+            Yes! We offer free initial consultations to discuss your case and legal options. Contact
+            us today to schedule yours.
+          </p>
+        </div>
+
+        <div class="bg-gray-50 rounded-lg p-6">
+          <h3 class="text-xl font-bold text-dark mb-3">How quickly will you respond?</h3>
+          <p class="text-gray-600">
+            We respond to all inquiries within 24 hours. For urgent matters, call our emergency line
+            for immediate assistance.
+          </p>
+        </div>
+
+        <div class="bg-gray-50 rounded-lg p-6">
+          <h3 class="text-xl font-bold text-dark mb-3">What should I bring to my consultation?</h3>
+          <p class="text-gray-600">
+            Bring any relevant documents, police reports, contracts, or correspondence related to
+            your case. Don't worry if you don't have everything - we can help guide you.
+          </p>
+        </div>
+
+        <div class="bg-gray-50 rounded-lg p-6">
+          <h3 class="text-xl font-bold text-dark mb-3">Do you handle cases outside of New York?</h3>
+          <p class="text-gray-600">
+            We are licensed to practice in New York and New Jersey. For cases in other
+            jurisdictions, we can often refer you to trusted colleagues.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

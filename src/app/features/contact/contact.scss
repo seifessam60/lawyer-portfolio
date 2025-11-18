@@ -1,0 +1,50 @@
+// Custom radio button styling
+input[type='radio']:checked + div {
+  transform: scale(1.05);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+// Submit button loading animation
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+
+* {
+  transition-property: color, background-color, border-color, transform, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+// Hover effects for contact cards
+.hover\:scale-105:hover {
+  transform: scale(1.05);
+}
+
+// Success message fade-in
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bg-green-100,
+.bg-red-100 {
+  animation: fadeIn 0.3s ease-out;
+}

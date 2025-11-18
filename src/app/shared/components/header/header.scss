@@ -1,0 +1,17 @@
+header {
+  transition: all 0.3s ease;
+}
+
+a.active {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #dc2626;
+  }
+}

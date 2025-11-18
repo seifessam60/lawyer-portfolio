@@ -1,0 +1,99 @@
+<footer class="bg-dark text-white">
+  <!-- Main Footer -->
+  <div class="container mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- About Section -->
+      <div>
+        <div class="flex items-center space-x-2 mb-4">
+          <div class="text-3xl">⚖️</div>
+          <div>
+            <h3 class="text=xl font-bold">John Doe</h3>
+            <p class="text-sm text-gray-400">Attorney at Law</p>
+          </div>
+        </div>
+        <p class="text-gray-400 mb-4">
+          Providing exceptional legal services with integrity and dedication for over 15 years.
+        </p>
+        <div class="flex space-x-4">
+          @for (social of socialLinks; track social.label) {
+
+          <a
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-2xl hove:text-secondary transition-colors"
+            [attr.aria-label]="social.label"
+            >{{ social.icon }}</a
+          >
+          }
+        </div>
+      </div>
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+        <ul class="space-y-2">
+          @for (link of quickLinks; track link.label) {
+          <li>
+            <a [routerLink]="link.path" class="text-gra-400 hover:text-white transition-colors">
+              {{ link.label }}
+            </a>
+          </li>
+          }
+        </ul>
+      </div>
+      <!-- Practice Areas -->
+      <div>
+        <h4 class="text-lg font-bold mb-4">Practice Areas</h4>
+        <ul class="space-y-2">
+          @for (area of practiceAreas; track area.label) {
+          <li>
+            <a [routerLink]="area.path" class="text-gray-400 hover:text-white transition-colors">{{
+              area.label
+            }}</a>
+          </li>
+          }
+        </ul>
+      </div>
+      <!-- Contact Info -->
+      <div>
+        <h4 class="text-lg font-bold mb-4">
+          <ul class="space-y-3 text-gray-400">
+            <li class="flex items-start">
+              <span class="mr-2">📍</span>
+              <span>123 Legal Street<br />New York, NY 10001</span>
+            </li>
+            <li class="flex items-center">
+              <span class="mr-2">📞</span>
+              <a href="tel:+15551234567" class="hover:text-white transition-colors">
+                (555) 123-4567
+              </a>
+            </li>
+            <li class="flex items-center">
+              <span class="mr-2">✉️</span>
+              <a href="mailto:contact@lawfirm.com" class="hover:text-white transition-colors">
+                contact@lawfirm.com
+              </a>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-2">🕒</span>
+              <span>Mon-Fri: 9AM - 6PM<br />Sat: 10AM - 2PM</span>
+            </li>
+          </ul>
+        </h4>
+      </div>
+    </div>
+  </div>
+  <!-- Bottom Bar -->
+  <div class="border-t border-gray-700">
+    <div class="container mx-auto px-4 py-6">
+      <div class="flex flex-col md:flex-row justify-between items center text-gray-400 text-sm">
+        <p>&copy; {{ currentYear }} John Doe. All rights reserved</p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-white transition-colors">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
